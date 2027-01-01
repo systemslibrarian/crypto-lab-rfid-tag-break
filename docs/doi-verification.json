@@ -1,0 +1,118 @@
+{
+  "checkedUtc": "2027-01-01",
+  "scope": "Bibliographic checks for every DOI in src/reading.json: each resolves in OpenAlex with the cited title, authors and pages; Crossref was also queried for volume, issue and print date. All six are in the owner's Master Catalog and were read from the Drive copies. No IACR site was contacted.",
+  "records": [
+    {
+      "doi": "10.1145/1030083.1030112",
+      "title": "Privacy and security in library RFID: issues, practices, and architectures",
+      "authors": [
+        "Dávid Molnár",
+        "David A. Wagner"
+      ],
+      "year": 2004,
+      "openalexId": "W2134011023",
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "210-219",
+      "volume": null,
+      "issue": null,
+      "catalogId": "CL10390",
+      "citation": "David Molnar and David Wagner, “Privacy and Security in Library RFID: Issues, Practices, and Architectures,” Proceedings of the 11th ACM Conference on Computer and Communications Security (CCS 2004), pp. 210–219.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1030083.1030112",
+      "checkedUtc": "2027-01-01",
+      "note": "Crossref's title omits the subtitle; the paper's own title is used."
+    },
+    {
+      "doi": "10.1109/TDSC.2007.70226",
+      "title": "SASI: A New Ultralightweight RFID Authentication Protocol Providing Strong Authentication and Strong Integrity",
+      "authors": [
+        "Hung‐Yu Chien"
+      ],
+      "year": 2007,
+      "openalexId": "W1965515427",
+      "venue": "IEEE Transactions on Dependable and Secure Computing",
+      "pages": "337-340",
+      "volume": "4",
+      "issue": "4",
+      "catalogId": "CL19008",
+      "citation": "Hung-Yu Chien, “SASI: A New Ultralightweight RFID Authentication Protocol Providing Strong Authentication and Strong Integrity,” IEEE Transactions on Dependable and Secure Computing 4(4), 2007, pp. 337–340.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/TDSC.2007.70226",
+      "checkedUtc": "2027-01-01",
+      "note": "Crossref records the author as a single string 'Hung-Yu Chien'. Fig. 1 of the library copy (CL19008) was read as an image to confirm every equation."
+    },
+    {
+      "doi": "10.1109/TDSC.2009.26",
+      "title": "On the Security of Chien's Ultralightweight RFID Authentication Protocol",
+      "authors": [
+        "Hung–Min Sun",
+        "Wei-Chih Ting",
+        "King-Hang Wang"
+      ],
+      "year": 2009,
+      "openalexId": "W2149736837",
+      "venue": "IEEE Transactions on Dependable and Secure Computing",
+      "pages": "315-317",
+      "volume": "8",
+      "issue": "2",
+      "catalogId": "EP2008-0083",
+      "citation": "Hung-Min Sun, Wei-Chih Ting and King-Hang Wang, “On the Security of Chien’s Ultralightweight RFID Authentication Protocol,” IEEE Transactions on Dependable and Secure Computing 8(2), 2011, pp. 315–317. An earlier version is IACR ePrint 2008/083.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/TDSC.2009.26",
+      "checkedUtc": "2027-01-01",
+      "note": "OpenAlex gives publication_year 2009 (online first); Crossref records the print issue as March 2011, vol. 8 no. 2, which the citation uses. The library copy (EP2008-0083) is the IACR ePrint 2008/083 version with the same two attacks."
+    },
+    {
+      "doi": "10.1109/TDSC.2010.75",
+      "title": "On Ultralightweight RFID Authentication Protocols",
+      "authors": [
+        "Paolo D’Arco",
+        "Alfredo De Santis"
+      ],
+      "year": 2010,
+      "openalexId": "W2112849336",
+      "venue": "IEEE Transactions on Dependable and Secure Computing",
+      "pages": "548-563",
+      "volume": "8",
+      "issue": "4",
+      "catalogId": "CL27321",
+      "citation": "P. D’Arco and A. De Santis, “On Ultralightweight RFID Authentication Protocols,” IEEE Transactions on Dependable and Secure Computing 8(4), 2011, pp. 548–563.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/TDSC.2010.75",
+      "checkedUtc": "2027-01-01",
+      "note": "OpenAlex gives 2010 (online first); Crossref records July 2011, vol. 8 no. 4. Crossref lists the authors by initials (P. D'Arco, A. De Santis), as cited."
+    },
+    {
+      "doi": "10.1109/TDSC.2008.33",
+      "title": "Cryptanalysis of a New Ultralightweight RFID Authentication Protocol—SASI",
+      "authors": [
+        "Raphaël C.‐W. Phan"
+      ],
+      "year": 2009,
+      "openalexId": "W2099841931",
+      "venue": "IEEE Transactions on Dependable and Secure Computing",
+      "pages": "316-320",
+      "volume": "6",
+      "issue": "4",
+      "catalogId": "CL19539",
+      "citation": "R. C.-W. Phan, “Cryptanalysis of a New Ultralightweight RFID Authentication Protocol—SASI,” IEEE Transactions on Dependable and Secure Computing 6(4), 2009, pp. 316–320.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/TDSC.2008.33",
+      "checkedUtc": "2027-01-01",
+      "note": "Crossref lists the author as R.C.-W. Phan. The library copy (CL19539) is the Loughborough repository copy of the published version."
+    },
+    {
+      "doi": "10.1007/978-3-540-75551-7_4",
+      "title": "A Family of Dunces: Trivial RFID Identification and Authentication Protocols",
+      "authors": [
+        "Gene Tsudik"
+      ],
+      "year": 2007,
+      "openalexId": "W2110916067",
+      "venue": "Springer eBooks",
+      "pages": "45-61",
+      "volume": "2006",
+      "issue": null,
+      "catalogId": "EP2006-0015",
+      "citation": "Gene Tsudik, “A Family of Dunces: Trivial RFID Identification and Authentication Protocols,” Privacy Enhancing Technologies (PET 2007), LNCS 4776, Springer, 2007, pp. 45–61.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-75551-7_4",
+      "checkedUtc": "2027-01-01",
+      "note": "The paper's own header reads PET 2007, LNCS 4776, pp. 45-61; the Master Catalog ID EP2006-0015 is the IACR ePrint 2006/015 version. The brief's table gave the year as 2006."
+    }
+  ]
+}

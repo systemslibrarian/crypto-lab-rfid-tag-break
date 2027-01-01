@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <script>
+      // Dark is the only theme. Pin it before first paint, and overwrite any
+      // 'light' a visitor stored back when the header carried a theme toggle.
+      (function () {
+        try {
+          localStorage.setItem('theme', 'dark');
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', 'dark');
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Browser-based RFID authentication attacks: Chien’s SASI ultralightweight protocol run on real 96-bit words beside Sun–Ting–Wang’s two desynchronization attacks, Phan’s traceability attack and Tsudik’s YA-TRAP."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="RFID Tag Break — crypto-lab" />
+    <meta
+      property="og:description"
+      content="Run SASI honestly, then lock a genuine tag out of its reader by replaying one message or flipping two bits, and trace a tag that hides its name — all on the real protocol in your browser."
+    />
+    <meta property="og:url" content="https://systemslibrarian.github.io/crypto-lab-rfid-tag-break/" />
+    <meta name="twitter:card" content="summary" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%8F%B7%EF%B8%8F</text></svg>"
+    />
+    <title>RFID Tag Break — crypto-lab</title>
+  </head>
+  <body>
+<style>
+  .cl-topbar{
+    /* The bar is always dark (#0b1512) regardless of page theme, so header
+       text must always be light. Mix each lab's --accent toward near-white so
+       the hue still tints the brand but contrast stays >=4.5:1 on the bar even
+       when a lab's accent is dark (e.g. a light-theme #1a56db). */
+    --cl-ink: color-mix(in srgb, var(--accent, #35d6bb) 60%, #eafff8);
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:.7rem clamp(.9rem,3vw,2rem);
+    background:#0b1512;
+    border-bottom:1px solid color-mix(in srgb, var(--accent, #35d6bb) 22%, transparent);
+    font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+    position:sticky;top:0;z-index:1000;
+  }
+  .cl-brand{display:flex;align-items:center;gap:.8rem;text-decoration:none}
+  .cl-badge{
+    flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;
+    border:1.5px solid var(--accent, #35d6bb);border-radius:10px;
+    color:var(--cl-ink);font-weight:700;font-size:.95rem;letter-spacing:.05em;
+  }
+  .cl-brand-text{display:flex;flex-direction:column;line-height:1.15}
+  .cl-title{color:#eafff8;font-weight:700;font-size:1.05rem;letter-spacing:.12em}
+  .cl-sub{color:#5e8b80;font-size:.72rem;letter-spacing:.04em}
+  .cl-actions{display:flex;align-items:center;gap:.5rem}
+  .cl-btn{
+    display:inline-flex;align-items:center;gap:.4rem;
+    padding:.5rem .85rem;border-radius:10px;
+    /* WCAG 1.4.11. No fill, so this border is the whole control boundary, and
+       mixing the PAGE's --accent ties the ratio to each lab's palette: all 156
+       labs using this form fail, and for dark accents 3:1 is unreachable at any
+       mix percentage. --cl-ink already mixes toward the bar's near-white ink,
+       so mixing it is accent-independent. */
+    border:1px solid color-mix(in srgb, var(--cl-ink) 70%, transparent);
+    background:transparent;color:var(--cl-ink);cursor:pointer;
+    font:inherit;font-size:.78rem;font-weight:700;letter-spacing:.1em;
+    text-transform:uppercase;text-decoration:none;transition:background .15s,border-color .15s,color .15s;
+  }
+  .cl-btn:hover{
+    background:color-mix(in srgb, var(--accent, #35d6bb) 14%, transparent);
+    border-color:var(--accent, #35d6bb);color:#eafff8;
+  }
+  .cl-btn svg{width:15px;height:15px}
+  .cl-icon{padding:.5rem .6rem;font-size:.95rem}
+  /* Skip-to-content link: first focusable element so keyboard users can bypass
+     this sticky header (WCAG 2.4.1). Hidden until focused. Fixed light-on-dark
+     pair (not --accent, which can be a dark hue on some labs) keeps contrast AA. */
+  .cl-skip-link{
+    position:absolute;left:.5rem;top:-3rem;z-index:1001;
+    padding:.55rem 1rem;border-radius:0 0 10px 10px;
+    background:#eafff8;color:#0b1512;
+    font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+    font-weight:700;font-size:.8rem;letter-spacing:.04em;text-decoration:none;
+    transition:top .15s ease;
+  }
+  .cl-skip-link:focus{top:0;outline:2px solid var(--accent,#35d6bb);outline-offset:2px;}
+  /* Dark is the only theme, so hide any in-page theme toggle a lab still
+     ships. The element stays in the DOM so the lab's theme JS keeps working. */
+  body :is(#theme-toggle,#themeToggle,.theme-toggle,.theme-toggle-btn,[data-theme-toggle]){display:none!important}
+  @media(max-width:560px){
+    .cl-sub{display:none}
+    .cl-btn span{display:none}
+    .cl-btn svg{margin:0}
+  }
+  /* cl-a11y-touch: WCAG 2.5.5 target size on touch pointers only, so the
+     bar keeps its density on desktop where a mouse is precise. */
+  @media (pointer: coarse){
+    /* Height is free -- it costs no horizontal room, so every touch target
+       gets the full 44px vertically. */
+    .cl-btn,.cl-icon{min-height:44px}
+  }
+  /* Width only where the bar can afford it. Below ~380px, three 44px-wide
+     buttons plus the brand overflow the viewport, and forcing horizontal
+     scroll would trade a 2.5.5 (AAA) gain for a 1.4.10 reflow failure.
+     The buttons stay ~31px wide there, comfortably over the 24px 2.5.8 (AA) floor. */
+  @media (pointer: coarse) and (min-width: 380px){
+    .cl-btn,.cl-icon{min-width:44px}
+  }
+</style>
+<a class="cl-skip-link" href="#app">Skip to content</a>
+<header class="cl-topbar" role="banner" aria-label="Crypto Lab">
+  <a class="cl-brand" href="https://crypto-lab.systemslibrarian.dev/">
+    <span class="cl-badge">CL</span>
+    <span class="cl-brand-text">
+      <span class="cl-title">CRYPTO LAB</span>
+      <span class="cl-sub">systemslibrarian.dev</span>
+    </span>
+  </a>
+  <nav class="cl-actions" aria-label="Crypto Lab navigation">
+    <a class="cl-btn" href="https://crypto-lab.systemslibrarian.dev/" aria-label="Crypto Lab menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <span>Menu</span>
+    </a>
+    <a class="cl-btn" href="https://github.com/systemslibrarian/crypto-lab-rfid-tag-break" target="_blank" rel="noopener" aria-label="View this project on GitHub">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7 0-.7 0-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.3 5 18.3 5.3 18.3 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+      <span>GitHub</span>
+    </a>
+  </nav>
+</header>
+<script>
+  (function () {
+    // A page may have only one banner landmark. This shared site header is it;
+    // demote any banner a lab also declared on its own page header (explicit
+    // role="banner", or an implicit <header> child of <body>) so landmarks stay unique.
+    function dedupeBanner() {
+      var bar = document.querySelector('.cl-topbar');
+      if (!bar) return;
+      document.querySelectorAll('[role="banner"]').forEach(function (el) {
+        if (el !== bar) el.setAttribute('role', 'group');
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('header'), function (el) {
+        if (el === bar || el.hasAttribute('role')) return;
+        // <header> only implies banner when it is NOT scoped inside sectioning content.
+        // Checking closest() catches heroes nested in #app, which body.children missed.
+        if (el.closest('main, article, aside, nav, section')) return;
+        el.setAttribute('role', 'group');
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', dedupeBanner);
+    else dedupeBanner();
+  })();
+</script>
+    <div id="app" tabindex="-1">
+      <div class="cl-hero">
+        <div class="cl-hero-main">
+          <h1 class="cl-hero-title">RFID Tag Break</h1>
+          <p class="cl-hero-sub">SASI · Sun–Ting–Wang desynchronization · old/next state</p>
+          <p class="cl-hero-desc">
+            Browser-based RFID authentication attacks — Chien’s SASI ultralightweight protocol run honestly beside the
+            two Sun–Ting–Wang desynchronization attacks, with every 96-bit message on the air shown, the tag’s old and
+            next key entries and the database entry compared after each run, and a genuine tag locked out without any
+            key being recovered.
+          </p>
+        </div>
+        <aside class="cl-hero-why" aria-label="Why it matters">
+          <span class="cl-hero-why-label">WHY IT MATTERS</span>
+          <p class="cl-hero-why-text">
+            Tags too cheap for a real cipher still have to prove who they are, in library books, badges and supply
+            chains. When their protocols fail, the failure is often not a cracked key but a tag and reader that no
+            longer agree — and a genuine item that stops working.
+          </p>
+        </aside>
+      </div>
+      <p class="challenge-callout">
+        <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+      </p>
+      <nav class="tabs" aria-label="Exhibits">
+        <div class="tab-list exhibit-strip" role="tablist" aria-label="RFID Tag Break exhibits">
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-ops" aria-selected="true" aria-controls="panel-ops" data-panel="ops"><span class="exhibit-strip-num" aria-hidden="true">01</span> Cheap tags</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-honest" aria-selected="false" aria-controls="panel-honest" data-panel="honest" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">02</span> SASI, run honestly</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-attack1" aria-selected="false" aria-controls="panel-attack1" data-panel="attack1" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">03</span> Attack 1: replay</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-attack2" aria-selected="false" aria-controls="panel-attack2" data-panel="attack2" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">04</span> Attack 2: flip two bits</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-two" aria-selected="false" aria-controls="panel-two" data-panel="two" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">05</span> Two database entries</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-trace" aria-selected="false" aria-controls="panel-trace" data-panel="trace" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">06</span> Tracing a tag</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-dunces" aria-selected="false" aria-controls="panel-dunces" data-panel="dunces" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">07</span> A contrast: the Dunces</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-challenge" aria-selected="false" aria-controls="challenge" data-panel="challenge" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">08</span> Challenge</button>
+        </div>
+      </nav>
+      <main>
+        <section id="panel-ops" class="panel" role="tabpanel" aria-labelledby="tab-ops" tabindex="0"></section>
+        <section id="panel-honest" class="panel" role="tabpanel" aria-labelledby="tab-honest" tabindex="0" hidden></section>
+        <section id="panel-attack1" class="panel" role="tabpanel" aria-labelledby="tab-attack1" tabindex="0" hidden></section>
+        <section id="panel-attack2" class="panel" role="tabpanel" aria-labelledby="tab-attack2" tabindex="0" hidden></section>
+        <section id="panel-two" class="panel" role="tabpanel" aria-labelledby="tab-two" tabindex="0" hidden></section>
+        <section id="panel-trace" class="panel" role="tabpanel" aria-labelledby="tab-trace" tabindex="0" hidden></section>
+        <section id="panel-dunces" class="panel" role="tabpanel" aria-labelledby="tab-dunces" tabindex="0" hidden></section>
+        <section id="challenge" class="panel" role="tabpanel" aria-labelledby="tab-challenge" tabindex="0" hidden></section>
+        <section class="scope-note" aria-labelledby="scope-title">
+          <h2 id="scope-title">Where this lesson stops</h2>
+          <ul role="list">
+            <li>Not production software — a teaching demo of broken research protocols. Nothing here should authenticate a real tag.</li>
+            <li>Not built here: the physical layer, skimming and read range, and distance bounding (see the related Distance Bounding lab).</li>
+            <li>Not built here: SASI with the “modular rotation” reading of Rot, and the later SASI variants, which are different protocols.</li>
+          </ul>
+        </section>
+      </main>
+
+      <!-- BEGIN GENERATED FURTHER READING -->
+
+<section id="further-reading" aria-labelledby="further-reading-title">
+    <h2 id="further-reading-title">Further reading</h2>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
+      <li><strong>Tags without a cipher.</strong> David Molnar and David Wagner, “Privacy and Security in Library RFID: Issues, Practices, and Architectures,” Proceedings of the 11th ACM Conference on Computer and Communications Security (CCS 2004), pp. 210–219. <a href="https://doi.org/10.1145/1030083.1030112" target="_blank" rel="noopener noreferrer">doi:10.1145/1030083.1030112</a>. Cheap tags: Why tags are so constrained: the estimates of a few thousand gates in a whole tag, the expectation that little beyond XOR and comparisons fits, and why item-level library tagging makes tracking a patron a real harm. Tracing a tag: What tracking means for a library: a static identifier lets anyone with a reader follow a book and the person carrying it, or recognise a book on a list.</li>
+      <li><strong>The protocol.</strong> Hung-Yu Chien, “SASI: A New Ultralightweight RFID Authentication Protocol Providing Strong Authentication and Strong Integrity,” IEEE Transactions on Dependable and Secure Computing 4(4), 2007, pp. 337–340. <a href="https://doi.org/10.1109/TDSC.2007.70226" target="_blank" rel="noopener noreferrer">doi:10.1109/TDSC.2007.70226</a>. Cheap tags: Chien’s gate budget for security on a low-cost tag and his four classes of RFID protocol, ending in the ultralightweight class that uses only bitwise operations and addition. SASI, run honestly: Fig. 1 is the protocol run here: the A, B, C and D equations, the tag’s two entries, the reader probing a second time for the old IDS, and the update of IDS, K1 and K2 after both checks pass. Challenge: The protocol the game runs, with every check it specifies, so that being accepted by the tag is a real event and not a simulated one.</li>
+      <li><strong>The two desynchronization attacks.</strong> Hung-Min Sun, Wei-Chih Ting and King-Hang Wang, “On the Security of Chien’s Ultralightweight RFID Authentication Protocol,” IEEE Transactions on Dependable and Secure Computing 8(2), 2011, pp. 315–317. An earlier version is IACR ePrint 2008/083. <a href="https://doi.org/10.1109/TDSC.2009.26" target="_blank" rel="noopener noreferrer">doi:10.1109/TDSC.2009.26</a>. Attack 1: replay: Section 3: record A‖B‖C, block D, let one honest session run on the old IDS, then replay to the tag’s old entry. Section 2 states the two facts the attack needs: the rotation by Hamming weight, and a database that discards old values. Attack 2: flip two bits: Section 4: flip bit k of A and the most significant bit of C; for one k the tag accepts, within 96 tries, and then rejects the genuine reader because its next K2 differs. Two database entries: Section 5: keeping two copies in the database stops the first attack, because the old IDS can still be found, but not the second, because the tag’s next IDS matches while its K2 does not. Challenge: The attack the worked program runs: one overheard session, then at most 96 sends that each flip one bit of A and the top bit of C, until the tag accepts and the reader is locked out.</li>
+      <li><strong>From lockout to full disclosure.</strong> P. D’Arco and A. De Santis, “On Ultralightweight RFID Authentication Protocols,” IEEE Transactions on Dependable and Secure Computing 8(4), 2011, pp. 548–563. <a href="https://doi.org/10.1109/TDSC.2010.75" target="_blank" rel="noopener noreferrer">doi:10.1109/TDSC.2010.75</a>. Attack 2: flip two bits: The same weakness pushed further: an accepted flip reveals the rotation amount, adding 2^95 to C covers both signs at once, and the replies to many such flips disclose the identity and then every secret of the tag.</li>
+      <li><strong>Tracing an anonymous tag.</strong> R. C.-W. Phan, “Cryptanalysis of a New Ultralightweight RFID Authentication Protocol—SASI,” IEEE Transactions on Dependable and Secure Computing 6(4), 2009, pp. 316–320. <a href="https://doi.org/10.1109/TDSC.2008.33" target="_blank" rel="noopener noreferrer">doi:10.1109/TDSC.2008.33</a>. Tracing a tag: Section 4: in the Juels–Weis untraceability game a passive eavesdropper guesses the last bit of the static ID as the XOR of the last bits of C and D, and is right with probability three in four.</li>
+      <li><strong>The contrast.</strong> Gene Tsudik, “A Family of Dunces: Trivial RFID Identification and Authentication Protocols,” Privacy Enhancing Technologies (PET 2007), LNCS 4776, Springer, 2007, pp. 45–61. <a href="https://doi.org/10.1007/978-3-540-75551-7_4" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-540-75551-7_4</a>. A contrast: the Dunces: Fig. 2 is YA-TRAP as run here: a reader timestamp, a keyed hash of it if it is newer than the one stored, a random reply if not, and a second keyed hash over two nonces. Section 2.3 names the future-timestamp denial of service, and section 2.4 the slower fall-back that still identifies the tag.</li>
+    </ul>
+  </section>
+
+<!-- END GENERATED FURTHER READING -->
+      <!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-noisy-parity/">Noisy Parity</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-distance-bounding/">Distance Bounding</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-lightweight-bench/">Lightweight Bench</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-passport-key/">Passport Key</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-patron-shield/">Patron Shield</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+
+      <footer class="scripture-footer">
+        <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

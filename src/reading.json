@@ -1,0 +1,50 @@
+[
+ {
+  "label": "Tags without a cipher",
+  "citation": "David Molnar and David Wagner, “Privacy and Security in Library RFID: Issues, Practices, and Architectures,” Proceedings of the 11th ACM Conference on Computer and Communications Security (CCS 2004), pp. 210–219.",
+  "doi": "10.1145/1030083.1030112",
+  "catalogId": "CL10390",
+  "checkedUtc": "2027-01-01",
+  "note": "Cheap tags: Why tags are so constrained: the estimates of a few thousand gates in a whole tag, the expectation that little beyond XOR and comparisons fits, and why item-level library tagging makes tracking a patron a real harm. Tracing a tag: What tracking means for a library: a static identifier lets anyone with a reader follow a book and the person carrying it, or recognise a book on a list."
+ },
+ {
+  "label": "The protocol",
+  "citation": "Hung-Yu Chien, “SASI: A New Ultralightweight RFID Authentication Protocol Providing Strong Authentication and Strong Integrity,” IEEE Transactions on Dependable and Secure Computing 4(4), 2007, pp. 337–340.",
+  "doi": "10.1109/TDSC.2007.70226",
+  "catalogId": "CL19008",
+  "checkedUtc": "2027-01-01",
+  "note": "Cheap tags: Chien’s gate budget for security on a low-cost tag and his four classes of RFID protocol, ending in the ultralightweight class that uses only bitwise operations and addition. SASI, run honestly: Fig. 1 is the protocol run here: the A, B, C and D equations, the tag’s two entries, the reader probing a second time for the old IDS, and the update of IDS, K1 and K2 after both checks pass. Challenge: The protocol the game runs, with every check it specifies, so that being accepted by the tag is a real event and not a simulated one."
+ },
+ {
+  "label": "The two desynchronization attacks",
+  "citation": "Hung-Min Sun, Wei-Chih Ting and King-Hang Wang, “On the Security of Chien’s Ultralightweight RFID Authentication Protocol,” IEEE Transactions on Dependable and Secure Computing 8(2), 2011, pp. 315–317. An earlier version is IACR ePrint 2008/083.",
+  "doi": "10.1109/TDSC.2009.26",
+  "catalogId": "EP2008-0083",
+  "checkedUtc": "2027-01-01",
+  "note": "Attack 1: replay: Section 3: record A‖B‖C, block D, let one honest session run on the old IDS, then replay to the tag’s old entry. Section 2 states the two facts the attack needs: the rotation by Hamming weight, and a database that discards old values. Attack 2: flip two bits: Section 4: flip bit k of A and the most significant bit of C; for one k the tag accepts, within 96 tries, and then rejects the genuine reader because its next K2 differs. Two database entries: Section 5: keeping two copies in the database stops the first attack, because the old IDS can still be found, but not the second, because the tag’s next IDS matches while its K2 does not. Challenge: The attack the worked program runs: one overheard session, then at most 96 sends that each flip one bit of A and the top bit of C, until the tag accepts and the reader is locked out."
+ },
+ {
+  "label": "From lockout to full disclosure",
+  "citation": "P. D’Arco and A. De Santis, “On Ultralightweight RFID Authentication Protocols,” IEEE Transactions on Dependable and Secure Computing 8(4), 2011, pp. 548–563.",
+  "doi": "10.1109/TDSC.2010.75",
+  "catalogId": "CL27321",
+  "checkedUtc": "2027-01-01",
+  "note": "Attack 2: flip two bits: The same weakness pushed further: an accepted flip reveals the rotation amount, adding 2^95 to C covers both signs at once, and the replies to many such flips disclose the identity and then every secret of the tag."
+ },
+ {
+  "label": "Tracing an anonymous tag",
+  "citation": "R. C.-W. Phan, “Cryptanalysis of a New Ultralightweight RFID Authentication Protocol—SASI,” IEEE Transactions on Dependable and Secure Computing 6(4), 2009, pp. 316–320.",
+  "doi": "10.1109/TDSC.2008.33",
+  "catalogId": "CL19539",
+  "checkedUtc": "2027-01-01",
+  "note": "Tracing a tag: Section 4: in the Juels–Weis untraceability game a passive eavesdropper guesses the last bit of the static ID as the XOR of the last bits of C and D, and is right with probability three in four."
+ },
+ {
+  "label": "The contrast",
+  "citation": "Gene Tsudik, “A Family of Dunces: Trivial RFID Identification and Authentication Protocols,” Privacy Enhancing Technologies (PET 2007), LNCS 4776, Springer, 2007, pp. 45–61.",
+  "doi": "10.1007/978-3-540-75551-7_4",
+  "catalogId": "EP2006-0015",
+  "checkedUtc": "2027-01-01",
+  "note": "A contrast: the Dunces: Fig. 2 is YA-TRAP as run here: a reader timestamp, a keyed hash of it if it is newer than the one stored, a random reply if not, and a second keyed hash over two nonces. Section 2.3 names the future-timestamp denial of service, and section 2.4 the slower fall-back that still identifies the tag."
+ }
+]
