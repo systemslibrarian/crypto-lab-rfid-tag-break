@@ -150,6 +150,7 @@ describe('Phan: tracing SASI tags through LSB(C) ⊕ LSB(D)', () => {
       const k1b = db.entries().current.k1; // = K̄1 of this session
       const and = Number(((e.k1 ^ e.k2) & k1b) & 1n);
       expect(Number((r.abc!.c ^ r.d!) & 1n)).toBe(Number(KAT.id & 1n) ^ and);
+      expect(phanGuess(r.abc!.c, r.d!)).toBe(Number((r.abc!.c ^ r.d!) & 1n));
       noisy += and;
     }
     // Statistical demonstration (not a gate on the 3/4): the AND term is sometimes 1 and usually 0.
@@ -162,6 +163,7 @@ describe('Phan: tracing SASI tags through LSB(C) ⊕ LSB(D)', () => {
     expect(Number(g.ids[0] & 1n)).toBe(0);
     expect(Number(g.ids[1] & 1n)).toBe(1);
     expect(g.sessions).toHaveLength(5);
+    for (const x of g.sessions) expect(x.guess).toBe(Number((x.c ^ x.d) & 1n));
     const ones = g.sessions.filter((s) => s.guess === 1).length;
     expect(g.guess).toBe(ones >= 3 ? 1 : 0);
     expect(g.won).toBe(g.guess === g.b);

@@ -1,0 +1,237 @@
+{
+  "ranAt": "2027-01-01T14:00:17.839Z",
+  "baselineBundle": "618635e7c512a8eba00666755afde869",
+  "restoredBundleMatches": true,
+  "killed": 19,
+  "total": 21,
+  "records": [
+    {
+      "id": "M01",
+      "what": "Rot(x, y) by y mod 96 instead of the Hamming weight of y (the \"modular rotation\" reading)",
+      "file": "src/proto/word.ts",
+      "owner": "npx vitest run -t \"A\\\\. the honest-run KAT\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/proto/sasi.test.ts > SASI, Chien Fig. 1 — known answers > A. the honest-run KAT: A, B, C, D and the updated entry; tag side and reader side agree"
+    },
+    {
+      "id": "M02",
+      "what": "the tag updates its entries before verifying C",
+      "file": "src/proto/sasi.ts",
+      "owner": "npx vitest run -t \"FAIL-CLOSED: Ĉ ≠ C ends the session with no update\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "× FAIL-CLOSED: Ĉ ≠ C ends the session with no update; a receive with no hello is refused 12ms"
+    },
+    {
+      "id": "M03",
+      "what": "the reader updates even when D does not verify",
+      "file": "src/proto/sasi.ts",
+      "owner": "npx vitest run -t \"FAIL-CLOSED: a tag reply D that does not verify\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "× FAIL-CLOSED: a tag reply D that does not verify leaves the reader’s database unchanged 14ms"
+    },
+    {
+      "id": "M04",
+      "what": "the reader updates without seeing D at all (attack 1 then fails; shown on the page)",
+      "file": "src/proto/sasi.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"attack 1: the replay is accepted and neither IDS is found afterwards\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:107:3 › displayed claims › attack 1: the replay is accepted and neither IDS is found afterwards (5.6s)"
+    },
+    {
+      "id": "M05",
+      "what": "+ implemented as XOR",
+      "file": "src/proto/word.ts",
+      "owner": "npx vitest run -t \"A\\\\. the honest-run KAT\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/proto/sasi.test.ts > SASI, Chien Fig. 1 — known answers > A. the honest-run KAT: A, B, C, D and the updated entry; tag side and reader side agree"
+    },
+    {
+      "id": "M06",
+      "what": "the desynchronization detector compares only the IDS (attack 2 then looks harmless; shown on the page)",
+      "file": "src/proto/sasi.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: after attack 2 every check passes and the tag is locked out\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:194:3 › displayed claims › the negative claim: after attack 2 every check passes and the tag is locked out (5.8s)"
+    },
+    {
+      "id": "M07",
+      "what": "D’s OR term uses K̄2 instead of K2 (the brief’s transcription; shown on the page)",
+      "file": "src/proto/sasi.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"honest session: the known-answer A, B, C and D re-derived outside the page\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:62:3 › displayed claims › honest session: the known-answer A, B, C and D re-derived outside the page; a replaced C is refused with no update (631ms)"
+    },
+    {
+      "id": "M08",
+      "what": "the tag extracts n2 by adding instead of subtracting",
+      "file": "src/proto/sasi.ts",
+      "owner": "npx vitest run -t \"the tag recovers the reader’s nonces exactly\"",
+      "ownerPassedUnmutated": true,
+      "result": "DOES NOT BUILD"
+    },
+    {
+      "id": "M09",
+      "what": "the one-entry database quietly keeps the old entry (attack 1 then fails; shown on the page)",
+      "file": "src/proto/sasi.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"attack 1: the replay is accepted and neither IDS is found afterwards\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:107:3 › displayed claims › attack 1: the replay is accepted and neither IDS is found afterwards (5.6s)"
+    },
+    {
+      "id": "M10",
+      "what": "the two-entry database never keeps its previous entry (shown on the page)",
+      "file": "src/proto/sasi.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"two database entries: attack 1 recovers, attack 2 still locks the tag out\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:133:3 › displayed claims › two database entries: attack 1 recovers, attack 2 still locks the tag out (5.6s)"
+    },
+    {
+      "id": "M11",
+      "what": "the attacker flips bit 94 of C instead of the top bit (shown on the page)",
+      "file": "src/attacks/stw2.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: after attack 2 every check passes and the tag is locked out\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:194:3 › displayed claims › the negative claim: after attack 2 every check passes and the tag is locked out (5.7s)"
+    },
+    {
+      "id": "M12",
+      "what": "the impersonating reader never asks for the old IDS (the replay then misses; shown on the page)",
+      "file": "src/channel/adversary.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"attack 1: the replay is accepted and neither IDS is found afterwards\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:107:3 › displayed claims › attack 1: the replay is accepted and neither IDS is found afterwards (5.7s)"
+    },
+    {
+      "id": "M13",
+      "what": "Phan’s guess reads bit 1 of C (shown on the page)",
+      "file": "src/attacks/phan.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"tracing: LSB\\\\(C\\\\) XOR LSB\\\\(D\\\\) recomputed outside the page\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": false,
+      "result": "SURVIVED",
+      "evidence": ""
+    },
+    {
+      "id": "M14",
+      "what": "YA-TRAP accepts a timestamp equal to the stored one (shown on the page)",
+      "file": "src/proto/dunces.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the Dunces: every accepted reply recomputed with node:crypto HMAC\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:175:3 › displayed claims › the Dunces: every accepted reply recomputed with node:crypto HMAC; the future timestamp silences the tag (5.6s)"
+    },
+    {
+      "id": "M15",
+      "what": "HMAC’s inner pad byte is wrong (shown on the page)",
+      "file": "src/proto/dunces.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the Dunces: every accepted reply recomputed with node:crypto HMAC\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:175:3 › displayed claims › the Dunces: every accepted reply recomputed with node:crypto HMAC; the future timestamp silences the tag (617ms)"
+    },
+    {
+      "id": "M16",
+      "what": "negative-claim statement removed from the fixture (§4.1d bite, assertion 3)",
+      "file": "src/ui/attack2Panel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: after attack 2 every check passes and the tag is locked out\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:194:3 › displayed claims › the negative claim: after attack 2 every check passes and the tag is locked out (6.0s)"
+    },
+    {
+      "id": "M17",
+      "what": "a check inside the fixture not enforced: the tag’s own C check (§4.1d bite, assertion 2)",
+      "file": "src/ui/attack2Panel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: after attack 2 every check passes and the tag is locked out\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:194:3 › displayed claims › the negative claim: after attack 2 every check passes and the tag is locked out (5.8s)"
+    },
+    {
+      "id": "M18",
+      "what": "every 96-bit word is printed off by one in its last bit (display)",
+      "file": "src/ui/fmt.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"honest session: the known-answer A, B, C and D re-derived outside the page\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:62:3 › displayed claims › honest session: the known-answer A, B, C and D re-derived outside the page; a replaced C is refused with no update (5.7s)"
+    },
+    {
+      "id": "M19",
+      "what": "a receive with no hello is answered from the next entry",
+      "file": "src/proto/sasi.ts",
+      "owner": "npx vitest run -t \"FAIL-CLOSED: Ĉ ≠ C ends the session with no update\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "× FAIL-CLOSED: Ĉ ≠ C ends the session with no update; a receive with no hello is refused 10ms"
+    },
+    {
+      "id": "M20",
+      "what": "the tracing interval uses z = 1.64 (shown on the page)",
+      "file": "src/rng.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"tracing: LSB\\\\(C\\\\) XOR LSB\\\\(D\\\\) recomputed outside the page\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:147:3 › displayed claims › tracing: LSB(C) XOR LSB(D) recomputed outside the page, and the experiment’s interval recomputed (883ms)"
+    },
+    {
+      "id": "M21",
+      "what": "gate bite: muted text token darkened below 4.5:1",
+      "file": "src/style.css",
+      "owner": "npx playwright test --project=a11y --retries=0 -g \"dark theme$\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:24:3 › no WCAG A/AA violations in dark theme (2.2s)"
+    }
+  ]
+}

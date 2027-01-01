@@ -83,10 +83,10 @@ export const MUTATIONS = [
     owner: CLAIM('honest session: the known-answer A, B, C and D re-derived outside the page'),
   },
   {
-    id: 'M08', what: 'the tag extracts n2 by adding instead of subtracting',
+    id: 'M08', what: 'the tag extracts n2 as (IDS ∨ K2) − B instead of B − (IDS ∨ K2)',
     file: 'src/proto/sasi.ts',
     anchor: '  n2: sub(b, or(e.ids, e.k2)),',
-    replace: '  n2: add(b, or(e.ids, e.k2)),',
+    replace: '  n2: sub(or(e.ids, e.k2), b),',
     owner: UNIT('the tag recovers the reader’s nonces exactly'),
   },
   {
@@ -123,7 +123,7 @@ export const MUTATIONS = [
     file: 'src/attacks/phan.ts',
     anchor: 'export const phanGuess = (c: Word, d: Word): number => (bit(c, 0) ^ bit(d, 0));',
     replace: 'export const phanGuess = (c: Word, d: Word): number => (bit(c, 1) ^ bit(d, 0));',
-    owner: CLAIM('tracing: LSB(C) XOR LSB(D) recomputed outside the page'),
+    owner: UNIT('the identity LSB(C) ⊕ LSB(D) = LSB(ID)'),
   },
   {
     id: 'M14', what: 'YA-TRAP accepts a timestamp equal to the stored one (shown on the page)',
