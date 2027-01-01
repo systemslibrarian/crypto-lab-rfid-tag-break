@@ -1,51 +1,60 @@
-# Secure Aggregation
+# RFID Tag Break
 
-**Pairwise masks · dropout recovery · double masking · thresholds**
+**SASI · Sun–Ting–Wang desynchronization · old/next state**
 
-Browser-based secure aggregation — pairwise masks, Shamir dropout recovery and double masking side by side, with real ECDH P-256 key agreement, a server that calls a slow user dropped or splits the survivors to unmask one input, and two honest rounds that pass every check and still give away one user's data
+Browser-based RFID authentication attacks — Chien’s SASI ultralightweight protocol run honestly beside the two Sun–Ting–Wang desynchronization attacks, with every 96-bit message on the air shown, the tag’s old and next key entries and the database entry compared after each run, and a genuine tag locked out without any key being recovered
 
 ## What It Is
 
-Federated learning trains a shared model on data that never leaves people's phones: each phone sends only an update. But an update can still say a lot about what was typed or spoken. Secure aggregation, as designed by Bonawitz et al. (2017), lets the server learn the sum of many users' updates and nothing else about any one of them — even when some users drop out halfway.
+An RFID tag too cheap for a block cipher still has to prove who it is. "Ultralightweight" protocols answered with nothing but XOR, OR, addition mod 2^96 and rotation. **SASI** (H.-Y. Chien, IEEE TDSC 2007) is the best known of them: a reader and a tag prove to each other that they share two 96-bit keys, the tag hides behind a pseudonym (IDS) that changes every session, and to survive a lost message the tag keeps two entries — its old one and its next one.
 
-Every two users agree on a mask by Diffie–Hellman key agreement; one adds it, the other subtracts it, so the masks vanish from the sum (the idea of Chaum's dining cryptographers). Each user Shamir-shares its masking key, so the survivors can rebuild the masks of users who drop. A second, self mask — double masking — stops a server that calls a slow user dropped from reading its message.
+This lab runs SASI exactly as Chien's Fig. 1 specifies, on real 96-bit words (BigInt), with Rot(x, y) as a left rotation by the Hamming weight of y — the reading Sun, Ting and Wang confirmed with the author. Tag, reader database and attacker are separate objects; the attacker only ever gets the tag's radio interface and what it overheard. Then it breaks SASI the way the literature did:
 
-This lab runs that protocol in the page. Key agreement is real ECDH P-256 on WebCrypto, every secret is really Shamir-shared over GF(2^521 − 1) and reconstructed, and masks come from a SHA-256 counter-mode generator in Z_{2^32}. What is simulated: the phones, the network and the server. **Not production software — a teaching demo.**
+- **Sun, Ting and Wang's two desynchronization attacks** (IEEE TDSC 2011): replay one recorded message, or flip two bits of one overheard message, and a genuine tag is refused by its reader for good. No key is recovered.
+- **Phan's traceability attack** (IEEE TDSC 2009): a passive eavesdropper reads the last bit of the tag's fixed ID from LSB(C) ⊕ LSB(D), three times in four — SASI's anonymity claim broken by listening alone.
+- **Tsudik's YA-TRAP** (PET 2007), the "Dunces" contrast: a hash-based protocol with no shared state to knock out of step, and the one denial of service its designer names.
+
+What is real: every protocol computation, both sides of every check, every attack, HMAC-SHA-256 for YA-TRAP. What is simulated: the radio, the chips and the reader's database. **Not production software — a teaching demo of broken research protocols.**
 
 ## Exhibits
 
-1. **Masks that cancel** — five phones' emoji counts; every pair derives one seed from both sides; five messages that each look random sum to the exact totals. Edit the counts.
-2. **A user drops out** — pick who drops after masking; the naive sum is garbage; the survivors' shares rebuild the dropped keys and the exact total; below the threshold the round is refused.
-3. **A message that arrives late** — the server says a user dropped, collects its key, then receives its message: with pairwise masks only, the input is read; with double masking, every survivor refuses the second share.
-4. **Splitting the survivors** — the server tells some users the target dropped and the rest that it survived; choose the threshold and the colluders, and run the attack in every combination.
-5. **The sum is what leaks** — the negative claim: two honest rounds, every check passes, and their difference is one user's counts.
-6. **Challenge** — `def forge(oracle) -> dict:` in Python: play the server and learn user 0's input.
+1. **Cheap tags** — the four operations on real 96-bit words, and why a rotation moves a flipped bit without spreading it.
+2. **SASI, run honestly** — every message on the air, the reader's and the tag's computations side by side, the tag's old/next entries beside the database; replace C to watch the tag refuse it.
+3. **Attack 1: replay** — block D, let one honest session run on the old IDS, replay: neither IDS the tag offers is found again.
+4. **Attack 2: flip two bits** — one try at a time: flip bit k of A and the top bit of C; the tag accepts at k = (95 − w(K2)) mod 96 and then rejects the genuine reader. The §4.1d negative-claim fixture.
+5. **Two database entries** — both attacks against both databases: two entries stop attack 1, not attack 2.
+6. **Tracing a tag** — Phan's attack bit by bit, then the Juels–Weis game played hundreds of times with a Wilson interval.
+7. **A contrast: the Dunces** — YA-TRAP's four reads, the future-timestamp denial of service, the O(n) fall-back, and a SASI/YA-TRAP property table.
+8. **Challenge** — `def forge(oracle) -> dict:` in Python: make a genuine tag accept a forged message and lock its reader out.
 
 ## When to Use It
 
-- To see why pairwise masks cancel, and why they need key agreement.
-- To see how secret sharing lets a protocol survive dropouts — and what that recovery costs.
-- To see what double masking and the threshold each protect against.
-- **Do NOT** read secure aggregation as protecting what the sums reveal: exhibit 05.
+- To see why an authentication protocol can fail without any key being broken: availability and synchronization are security properties too.
+- To see how a "safety net" (the tag's old entry) becomes the attack surface.
+- To see why bitwise operations without a nonlinear mixing step leak: one input bit moves to one output bit.
+- **Do NOT** use SASI, or any protocol on this page, to authenticate anything. Every one is broken here on purpose.
+- **Do NOT** read this as a lesson about all RFID: the physical layer, skimming range and distance bounding are out of scope (see the Distance Bounding lab).
 
 ## Live Demo
 
-https://systemslibrarian.github.io/crypto-lab-secure-aggregation/
+https://systemslibrarian.github.io/crypto-lab-rfid-tag-break/
+
+Run honest sessions, lock a tag out in two ways, trace a tag that hides its name, and write your own attack in Python — all in the browser, no install.
 
 ## What Can Go Wrong
 
-With pairwise masks only, a server that falsely reports a dropout reads the "dropped" user's late message. With a threshold low enough for two groups of honest users plus colluders to each reach it, a server that tells different users different stories rebuilds both of a user's secrets. And whatever the protocol, a server that chooses its cohorts can learn a single user's input from two sums.
+Ultralightweight protocols were proposed for tags with very tight gate and power budgets, using only XOR, OR and rotations. Their weakness is often not a cracked key but lost synchronisation: block one message and the tag and reader stop agreeing on the secret. In SASI, a single flipped bit of n1 moves to exactly one bit of K̄2, and a carry out of bit 95 is discarded — so a forgery passes the tag's own check.
 
 ## Real-World Usage
 
-- Bonawitz et al.'s protocol was designed for federated learning on mobile devices; later work (Bell et al., 2020) cut its cost from linear to logarithmic in the number of users.
-- Deployed federated learning pairs secure aggregation with differential-privacy noise, as in Kairouz, Liu and Steinke (2021), precisely because the sum itself can leak.
+- Chien (2007) proposed SASI for low-cost tags with 250 to 3,000 gates available for security; Molnar and Wagner (2004) describe item-level library RFID deployments whose tags used static identifiers.
+- Sun, Ting and Wang (ePrint 2008, IEEE TDSC 2011), Phan (IEEE TDSC 2009) and D'Arco and De Santis (IEEE TDSC 2011) broke SASI's desynchronization resistance, untraceability and secrecy in turn. This lab knows of no deployment of SASI and claims none.
 
 ## How to Run Locally
 
 ```bash
 npm ci
-npm run dev          # http://localhost:5173/crypto-lab-secure-aggregation/
+npm run dev          # http://localhost:5173/crypto-lab-rfid-tag-break/
 npm test             # unit tests (Vitest)
 npm run test:e2e:all # accessibility gate + claims suite (Playwright, builds first)
 npm run test:python  # native Python kit and shared fixtures
@@ -55,12 +64,27 @@ npm run test:student-mutations
 
 ## Build & Verify
 
-- **Unit tests (Vitest): 23 tests in 5 files** — SHA-256 against node:crypto; the PRG block by block and the opposite masks of a pair; Shamir reconstruction at every threshold from 2 to 7; ECDH P-256 agreeing on both sides, with node:crypto, and from a key rebuilt out of its shares; masks that cancel; dropouts recovered and refused below the threshold; the late message with single and double masking; the split attack at every threshold and number of colluders; the negative claim; the Challenge game, its fail-closed paths and its shared fixtures; the reading list.
-- **Native Python kit: 14 tests** — the same game, the PRG against the page's vectors, eight of the page's real rounds replayed through the kit's programs, the worked program and control, an oracle that offers `run` and nothing else in a separate process, caught misuse, answers sent as on the page, async programs, the 4-second limit and the `run_game.py` command. Passes on Python 3.14.
-- **Claims suite (Playwright): 20 tests** — five displayed-claim tests that re-derive the page from the evidence each exhibit publishes (every mask re-expanded with a PRG written in the test and every masked input re-added mod 2^32, every public key checked on P-256, the dropout totals, the late user's rebuilt key checked against its advertised public key and its masks recomputed with node:crypto ECDH, the split grid against the share-counting rule, and the negative-claim fixture), the reading section, and the Challenge's identity, exact runs, fail-closed paths, lifecycle, sharing and accessibility states.
+- **Unit tests (Vitest): 45 tests in 7 files** — the brief's initial words against node:crypto's SHA-256; Rot by Hamming weight, rotations by 0 and 96, + and − wrapping; every word that is not 96 bits refused; the honest-run KAT (A, B, C, D, next entry) on both sides; the tag's recovery of n1 and n2; 1,000 seeded honest sessions in step; Ĉ ≠ C, a missing hello, an unknown tag and a bad D each failing closed; attack 1 with one and two database entries; attack 2 at k = 58 with only bit 95 of K2 changed, with two entries, and on 200 random tags at k = (95 − w(K2)) mod 96; a flip without C never accepted, a replay accepted but harmless; invariant 3; Phan's identity over 2,000 sessions and the majority model; SHA-256 and HMAC-SHA-256 against FIPS 180-4, RFC 4231 cases 6 and 7 and node:crypto; YA-TRAP step by step; the Challenge game, its fixtures and every fail-closed path; the Further reading data; the cryptographic RNG default.
+- **Native Python kit: 15 tests** — a second SASI reproducing the KAT and attack 2 at k = 58 by hand, six of the page's games replayed from the same bytes to the same messages and outcomes, the worked program, control and starter, an oracle that offers `listen` and `send` and nothing else in a separate process, caught misuse, answers sent as on the page, async programs, the 4-second limit and the `run_game.py` command. Passes on Python 3.13 and 3.14.
+- **Claims suite (Playwright): 22 tests** — seven displayed-claim tests that re-derive the page from the evidence each exhibit publishes with a SASI written inside the test (the KAT session, every step of attack 1, every try of attack 2, the two-entry grid, Phan's bits and the Wilson interval, YA-TRAP's HMACs with node:crypto, the §4.1d fixture), the Further reading placement test, and fourteen Challenge tests (exact success 1, 1, 0 over 10 games each, fail-closed calls and answers, lifecycle, timeout, runtime failure, share links, redirects and lazy assets, and the Challenge's own accessibility states).
 - **Maintenance controls: 12 tests** on the workflow, pinning and provenance, run before every build.
-- **Mutation ledgers: 27 of 27 killed** — 15 in `scripts/mutate.mjs` (masks that do not cancel, a stuck PRG counter, a skipped pair, wrong Lagrange signs, a round below the threshold, both kinds of share revealed, no self mask, dropped masks removed with the wrong sign, a truncated ECDH secret, colluders giving one kind, a second round that includes the target, a wrong total shown, both §4.1d bites and an accessibility bite) and 12 in `mutations/check-student-challenge.mjs` (inverted scorer, an extra round, the self mask off, the cohort never fixed, late messages withheld, self masks shown for dropouts, too many and duplicate dropouts, sticky failure, any answer, an answer before a round, the random source). Evidence in `mutations/observed.json` and `docs/evidence/student-challenge-mutations.json`.
+- **Mutation ledgers: 34 of 34 killed** — 21 in `scripts/mutate.mjs` (`mutations/observed.json`: modular Rot, updating before the C check, updating without D, + as XOR, an IDS-only desync detector, the brief's D formula, a wrong n2, one-entry and two-entry database faults, the wrong bit of C, no second probe, Phan's guess on the wrong bit, YA-TRAP's equal timestamp and HMAC pad, a shifted display, a receive with no hello, a wrong interval, both §4.1d bites and the accessibility-gate bite) and 13 in `mutations/check-student-challenge.mjs` (`docs/evidence/student-challenge-mutations.json`).
 - **Accessibility gate: 4 full-drive tests** — axe-core WCAG 2.1 A/AA, arithmetic and non-text contrast, reflow at 380px, scroll-region and focus oracles over every driven state in dark and light.
+
+### Known-answer values
+
+From docs/brief.md (initial words = first 12 bytes of SHA-256 of "sasi ID", "sasi IDS", "sasi K1", "sasi K2", "sasi n1", "sasi n2"):
+
+| Value | 96 bits |
+|---|---|
+| A | `288b9dff3c8adf6e9892c519` |
+| B | `a86c6c6a0110b80bdd1447dd` |
+| C | `8d923ed12078f4dd5cd30c98` |
+| D | `ede3b8b8d75e3c169101e201` (corrected from the brief: Fig. 1's OR term uses K2, not K̄2) |
+| IDS_next / K1_next / K2_next | `c4ad16dde6718bfd73424b9f` / `97642f2ce1759ad45ccbc27b` / `3500ed5b68c9cca1d34b10c1` |
+| Attack 2 on that entry | accepted at k = 58 = (95 − 37) mod 96; tag's next K2 `b500ed5b68c9cca1d34b10c1` (bit 95 only) |
+
+Encodings: every word is an unsigned 96-bit integer, printed and parsed as exactly 24 lowercase hex digits, big-endian; bit 95 is the most significant. Anything else is refused as "not 96 bits". YA-TRAP: timestamps as 8-byte big-endian integers, Hid = HMAC-SHA-256_K(Tt) and Hauth = HMAC-SHA-256_K(Rt ‖ Rr), each truncated to 12 bytes.
 
 ## Claim-to-evidence table
 
@@ -68,21 +92,21 @@ The full table is in [claims.md](claims.md).
 
 ## Negative claim
 
-> Secure aggregation hides each input inside the sum; it does not hide what the sum itself reveals. A server that aggregates two cohorts differing by one user learns that user's input from the difference, and every check of the protocol passes.
+> No key was recovered and no message was forged by guessing a secret. Replaying one old message, or flipping two bits, was enough to make a genuine tag fail from then on — availability was the property that broke.
 
-Evidence fixture (exhibit 05): round 1 aggregates all eight phones and round 2 every phone but Ada's, each with double masking and threshold 5; in both, every self mask is rebuilt from at least 5 shares, no user reveals a masking-key share, and the server learns exactly the cohort's totals — **EVERY CHECK PASSED — AND THE SERVER HAS ADA'S EXACT COUNTS**.
+Evidence fixture (exhibit 04, after attack 2): every message the tag accepted passed its own check Ĉ = C ✓, the IDS the tag offers first is found in the database ✓, tag and database agree on the next IDS ✓ and K1 ✓, every message sent was the overheard one with two bits flipped ✓ — and every later session ends "tag rejected": **NOTHING DECRYPTED — AND THE TAG LOCKED OUT**.
 
 ## Notes on the brief
 
-The brief is in [docs/brief.md](docs/brief.md). The DOI checks are in [docs/doi-verification.json](docs/doi-verification.json).
+The brief is in [docs/brief.md](docs/brief.md), copied verbatim. Corrections (the formula and KAT for D; Tsudik's venue) and every build decision are in [docs/decisions.md](docs/decisions.md); source checks in [docs/accuracy-findings.md](docs/accuracy-findings.md) and [docs/doi-verification.json](docs/doi-verification.json).
 
 ## Performance
 
-Everything runs on the main thread. A round of eight users is 8 key generations, 28 key agreements and 112 Shamir shares — a few tens of milliseconds. The split-attack grid runs 15 rounds and takes a second or two.
+Everything runs on the main thread except student Python, which runs in a worker. A SASI session is a handful of 96-bit BigInt operations; attack 2 needs at most 96 tries. The tracing experiment plays up to 5,000 games in chunks with a 20-second budget; a run that does not finish is reported as not finished, never as a result.
 
 ## Non-goals
 
-The consistency round and signatures of the actively secure protocol, authenticated encryption of the shares, quantization of real-valued model updates, differential-privacy noise, sparse communication graphs, and real networks.
+The physical layer, skimming and read range, and distance bounding; SASI with the "modular rotation" reading of Rot; SASI+ and the later ultralightweight variants, which are different protocols; D'Arco and De Santis's identity and full-disclosure attacks (cited, not built).
 
 ## Further Reading
 
@@ -113,14 +137,13 @@ The research papers and specifications behind this lab: where each construction 
 
 ## Challenge and Python kit
 
-The final tab uses the shared Challenge component and self-hosted Pyodide. You are the server; your Python `forge(oracle)` calls `oracle.run(dropped)` once per round the exercise allows and returns `{"x0": int}`. You win when it is user 0's input.
+The final tab uses the shared Challenge component and self-hosted Pyodide. You are the attacker on the radio; your Python `forge(oracle)` may call `oracle.listen()` for one overheard honest session and, at most 96 times, `oracle.send([A, B, C])` to the tag's old entry. It returns `{"a", "b", "c"}`. You win when that message is not the one overheard, the tag accepted it, and the genuine reader's next session ends with the tag rejecting it.
 
-- **Pairwise masks only, one round:** claim user 0 dropped and unmask its late message — success 1.
-- **Double masking, one round:** the self mask stays hidden — success 0.
-- **Double masking, two rounds:** the difference of two sums — success 1.
-- **Double masking, two rounds over one cohort:** success 0.
+- **SASI, one database entry:** flip bit k of A and the top bit of C — success 1.
+- **SASI, two database entries:** the same — success 1.
+- **SASI, nothing overheard:** success 0.
 
-Download `secure-aggregation-python-kit.zip` from the panel for `oracle.py`, `run_game.py`, the starter, worked solutions, shared fixtures and native tests. The contract and derivations are in [docs/attack-challenge.md](docs/attack-challenge.md).
+Download `rfid-tag-break-python-kit.zip` from the panel for `oracle.py`, `run_game.py`, the starter, worked solutions, shared fixtures and native tests; its SASI is a second, separately written implementation. The contract and derivations are in [docs/attack-challenge.md](docs/attack-challenge.md).
 
 ---
 
