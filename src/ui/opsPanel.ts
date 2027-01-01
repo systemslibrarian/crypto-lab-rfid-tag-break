@@ -71,7 +71,7 @@ export function renderOpsPanel(root: HTMLElement): void {
   root.replaceChildren(
     panelIntro(
       'Cheap tags',
-      'An RFID tag is a chip with an antenna, often sold for cents and powered by the reader’s own radio field. Molnar and Wagner, writing about library tags in 2004, cite estimates of 500 to 5,000 logic gates in a whole tag. Chien, proposing SASI in 2007, allows 250 to 3,000 gates for security on a low-cost tag: too few for a block cipher or a hash function.',
+      'An RFID tag is a chip with an antenna, often sold for cents and powered by the reader’s own radio field. Molnar and Wagner, writing about library tags in 2004, cite estimates of 500 to 5,000 logic gates in a whole tag. Chien, proposing SASI in 2007, allows 250 to 3,000 gates for security on a low-cost tag: too few, he argued, for a block cipher or a hash function. Those are the cited papers’ estimates for tags of their time, not a hardware limit.',
       '“Ultralightweight” protocols were the answer: the tag does nothing but XOR (⊕), OR (∨), addition mod 2^96 (+) and rotation, on 96-bit words. SASI’s rotation turns left by the number of 1 bits in y — its Hamming weight w(y) — the reading Sun, Ting and Wang confirmed with Chien. Try the operations on real words below.',
     ),
     h(
@@ -84,6 +84,13 @@ export function renderOpsPanel(root: HTMLElement): void {
       h('div', { class: 'action-row' }, run),
     ),
     out,
+    h('p', { class: 'callout callout-caveat', id: 'op-scope' },
+      h('strong', {}, 'A simulated research protocol, not your library’s tags. '),
+      'SASI is a research protocol, and this lab knows of no deployment of it. Tag, reader, database and radio are objects in your browser: “on the air” means a message passed between them, and every state change on this page is computed, not measured from a radio. Nothing here reads, tests or describes a real library tag; whether a deployed tag authenticates, and how, depends on the product and the deployment. For the physical side see ',
+      h('a', { href: 'https://systemslibrarian.github.io/crypto-lab-distance-bounding/', id: 'op-link-db' }, 'Distance Bounding'),
+      '; for lightweight ciphers measured side by side see ',
+      h('a', { href: 'https://systemslibrarian.github.io/crypto-lab-lightweight-bench/', id: 'op-link-lb' }, 'Lightweight Bench'),
+      '.'),
     threatModel({
       attacker: 'Nobody yet: this exhibit only shows the operations a tag can afford.',
       access: 'Not applicable.',

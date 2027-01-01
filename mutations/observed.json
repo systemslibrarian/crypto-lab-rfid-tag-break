@@ -1,9 +1,9 @@
 {
-  "ranAt": "2027-01-01T14:10:09.520Z",
-  "baselineBundle": "618635e7c512a8eba00666755afde869",
+  "ranAt": "2027-01-01T19:23:15.906Z",
+  "baselineBundle": "60844ca3206192bcc362cd85ecc9f709",
   "restoredBundleMatches": true,
-  "killed": 21,
-  "total": 21,
+  "killed": 24,
+  "total": 24,
   "records": [
     {
       "id": "M01",
@@ -25,7 +25,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "× FAIL-CLOSED: Ĉ ≠ C ends the session with no update; a receive with no hello is refused 12ms"
+      "evidence": "× FAIL-CLOSED: Ĉ ≠ C ends the session with no update; a receive with no hello is refused 23ms"
     },
     {
       "id": "M03",
@@ -36,7 +36,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "× FAIL-CLOSED: a tag reply D that does not verify leaves the reader’s database unchanged 11ms"
+      "evidence": "× FAIL-CLOSED: a tag reply D that does not verify leaves the reader’s database unchanged 16ms"
     },
     {
       "id": "M04",
@@ -47,7 +47,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:107:3 › displayed claims › attack 1: the replay is accepted and neither IDS is found afterwards (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:108:3 › displayed claims › attack 1: the replay is accepted and neither IDS is found afterwards (5.6s)"
     },
     {
       "id": "M05",
@@ -69,7 +69,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:194:3 › displayed claims › the negative claim: after attack 2 every check passes and the tag is locked out (5.7s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:247:3 › displayed claims › the negative claim: after attack 2 every check passes and the tag is locked out (5.9s)"
     },
     {
       "id": "M07",
@@ -80,7 +80,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:62:3 › displayed claims › honest session: the known-answer A, B, C and D re-derived outside the page; a replaced C is refused with no update (577ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:63:3 › displayed claims › honest session: the known-answer A, B, C and D re-derived outside the page; a replaced C is refused with no update (950ms)"
     },
     {
       "id": "M08",
@@ -102,7 +102,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:107:3 › displayed claims › attack 1: the replay is accepted and neither IDS is found afterwards (5.5s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:108:3 › displayed claims › attack 1: the replay is accepted and neither IDS is found afterwards (5.5s)"
     },
     {
       "id": "M10",
@@ -113,7 +113,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:133:3 › displayed claims › two database entries: attack 1 recovers, attack 2 still locks the tag out (5.5s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:134:3 › displayed claims › two database entries: attack 1 recovers, attack 2 still locks the tag out (5.5s)"
     },
     {
       "id": "M11",
@@ -124,7 +124,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:194:3 › displayed claims › the negative claim: after attack 2 every check passes and the tag is locked out (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:247:3 › displayed claims › the negative claim: after attack 2 every check passes and the tag is locked out (5.7s)"
     },
     {
       "id": "M12",
@@ -135,7 +135,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:107:3 › displayed claims › attack 1: the replay is accepted and neither IDS is found afterwards (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:108:3 › displayed claims › attack 1: the replay is accepted and neither IDS is found afterwards (5.6s)"
     },
     {
       "id": "M13",
@@ -157,7 +157,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:175:3 › displayed claims › the Dunces: every accepted reply recomputed with node:crypto HMAC; the future timestamp silences the tag (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:176:3 › displayed claims › the Dunces: every accepted reply recomputed with node:crypto HMAC; the future timestamp silences the tag (5.6s)"
     },
     {
       "id": "M15",
@@ -168,7 +168,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:175:3 › displayed claims › the Dunces: every accepted reply recomputed with node:crypto HMAC; the future timestamp silences the tag (633ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:176:3 › displayed claims › the Dunces: every accepted reply recomputed with node:crypto HMAC; the future timestamp silences the tag (683ms)"
     },
     {
       "id": "M16",
@@ -179,7 +179,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:194:3 › displayed claims › the negative claim: after attack 2 every check passes and the tag is locked out (5.9s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:247:3 › displayed claims › the negative claim: after attack 2 every check passes and the tag is locked out (5.8s)"
     },
     {
       "id": "M17",
@@ -190,7 +190,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:194:3 › displayed claims › the negative claim: after attack 2 every check passes and the tag is locked out (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:247:3 › displayed claims › the negative claim: after attack 2 every check passes and the tag is locked out (5.7s)"
     },
     {
       "id": "M18",
@@ -201,7 +201,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:62:3 › displayed claims › honest session: the known-answer A, B, C and D re-derived outside the page; a replaced C is refused with no update (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:63:3 › displayed claims › honest session: the known-answer A, B, C and D re-derived outside the page; a replaced C is refused with no update (5.6s)"
     },
     {
       "id": "M19",
@@ -212,7 +212,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "× FAIL-CLOSED: Ĉ ≠ C ends the session with no update; a receive with no hello is refused 14ms"
+      "evidence": "× FAIL-CLOSED: Ĉ ≠ C ends the session with no update; a receive with no hello is refused 12ms"
     },
     {
       "id": "M20",
@@ -223,7 +223,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:147:3 › displayed claims › tracing: LSB(C) XOR LSB(D) recomputed outside the page, and the experiment’s interval recomputed (694ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:148:3 › displayed claims › tracing: LSB(C) XOR LSB(D) recomputed outside the page, and the experiment’s interval recomputed (760ms)"
     },
     {
       "id": "M21",
@@ -234,7 +234,40 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:24:3 › no WCAG A/AA violations in dark theme (1.8s)"
+      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:24:3 › no WCAG A/AA violations in dark theme (3.5s)"
+    },
+    {
+      "id": "M22",
+      "what": "review R1: the YA-TRAP verdict goes back to “no shared state”",
+      "file": "src/ui/duncesPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"review R1: YA-TRAP keeps timestamp state\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:195:3 › displayed claims › review R1: YA-TRAP keeps timestamp state — no evolving key, but Tt is pushed out of step; the old “no shared state” wording is gone (5.7s)"
+    },
+    {
+      "id": "M23",
+      "what": "review R2: the simulated-protocol scope note dropped from exhibit 01",
+      "file": "src/ui/opsPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"review R2 and R3: a simulated research protocol, not library tags\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:220:3 › displayed claims › review R2 and R3: a simulated research protocol, not library tags; gate counts as historical estimates; the interval’s assumptions stated (5.6s)"
+    },
+    {
+      "id": "M24",
+      "what": "review R3: the interval note counts the games requested, not the games run",
+      "file": "src/ui/tracePanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"review R2 and R3: a simulated research protocol, not library tags\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:220:3 › displayed claims › review R2 and R3: a simulated research protocol, not library tags; gate counts as historical estimates; the interval’s assumptions stated (5.8s)"
     }
   ]
 }

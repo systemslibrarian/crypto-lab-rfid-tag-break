@@ -1,10 +1,10 @@
 {
-  "recordedAt": "2027-01-01T14:05:54.926Z",
+  "recordedAt": "2027-01-01T19:23:15.944Z",
   "baselinePassed": 8,
   "baselineBuildPassed": true,
   "baselineBundle": {
-    "file": "challenge-kit-_CJRSGcf.js index-zSo-pAYi.js runtime-B9r6tPxH.js student-challenge-C40I3lCl.js",
-    "sha256": "1aaf26b9a58cb1e735537d764032f0575e7573083adb8a76a5f6f5dc4b5834af"
+    "file": "challenge-kit-_CJRSGcf.js index-CW9OUM1X.js runtime-B9r6tPxH.js student-challenge-BinfvRCU.js",
+    "sha256": "f980b35aaaf6d587e4c9b7aa36608bafeb11dc6705cf1f9a3088a8a9baaf3ad4"
   },
   "validationCommand": "npm run build",
   "sources": {
@@ -24,7 +24,7 @@
       "name": "inverted scorer",
       "owner": "The RFID Tag Break Challenge the worked program wins exactly as predicted: one-entry 1, two-entry 1, no-transcript 0",
       "failureMessages": [
-        "AssertionError: one-entry 1: expected false to be true // Object.is equality\n    at /tmp/rfid-tag-break-challenge-mutations-jJggWM/src/challenge/sasi-game.test.ts:24:146\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: one-entry 1: expected false to be true // Object.is equality\n    at /tmp/rfid-tag-break-challenge-mutations-Zi5JbE/src/challenge/sasi-game.test.ts:24:146\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "shared browser/Python fixtures cases.json: real games, what listen returned, the answers and outcomes, and the KAT session",
@@ -35,8 +35,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-_CJRSGcf.js index-DzEABBUC.js runtime-B9r6tPxH.js student-challenge-BKJRzy9n.js",
-        "sha256": "d3f73ec51c77f0e28f9a81e38863292a424f7d1914c7dac532bddb342ceaf688"
+        "file": "challenge-kit-_CJRSGcf.js index-Zsm62fsU.js runtime-B9r6tPxH.js student-challenge-DJdiSixF.js",
+        "sha256": "5df5869d7ad9824b9f64705cee6d766b911a20dd3e2c0a5ddf66146b933737f5"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -48,14 +48,14 @@
       "name": "a replay counts as fresh",
       "owner": "The RFID Tag Break Challenge the win needs all three: a fresh message, accepted by the tag in this game, and the reader locked out",
       "failureMessages": [
-        "AssertionError: expected 'The tag accepted it, but the genuine …' to contain 'replay'\n    at /tmp/rfid-tag-break-challenge-mutations-jJggWM/src/challenge/sasi-game.test.ts:55:23\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 'The tag accepted it, but the genuine …' to contain 'replay'\n    at /tmp/rfid-tag-break-challenge-mutations-Zi5JbE/src/challenge/sasi-game.test.ts:55:23\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-_CJRSGcf.js index-BcURT350.js runtime-B9r6tPxH.js student-challenge-BJ9nJeEV.js",
-        "sha256": "e8e64b36a1e04e13856f4639c695afb0d9b497d083b53faa8b327af3692db3cb"
+        "file": "challenge-kit-_CJRSGcf.js index-B5qFlKO2.js runtime-B9r6tPxH.js student-challenge-DDRogmv2.js",
+        "sha256": "40dd90cfa0e053d6f4edef87d62bf65a37b3b8c44612da169c5c9ea4e9645101"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -67,14 +67,14 @@
       "name": "an unaccepted message counts",
       "owner": "The RFID Tag Break Challenge the win needs all three: a fresh message, accepted by the tag in this game, and the reader locked out",
       "failureMessages": [
-        "AssertionError: expected 'The tag accepted it, but the genuine …' to contain 'never accepted'\n    at /tmp/rfid-tag-break-challenge-mutations-jJggWM/src/challenge/sasi-game.test.ts:63:23\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected 'The tag accepted it, but the genuine …' to contain 'never accepted'\n    at /tmp/rfid-tag-break-challenge-mutations-Zi5JbE/src/challenge/sasi-game.test.ts:63:23\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-_CJRSGcf.js index-BxR2ZKa4.js runtime-B9r6tPxH.js student-challenge-jdOB8Z3u.js",
-        "sha256": "f0c72736de6e713c717ab07460439fb56ac715b35d5a28c03773264bfdb1d339"
+        "file": "challenge-kit-_CJRSGcf.js index-Ds8Erv30.js runtime-B9r6tPxH.js student-challenge-Bot4gzZI.js",
+        "sha256": "e464e4c1b7918c7deb595fadae9eff2084e6fa00ee8824fdb542c1bae750c1b6"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -86,14 +86,14 @@
       "name": "no lockout needed",
       "owner": "The RFID Tag Break Challenge the win needs all three: a fresh message, accepted by the tag in this game, and the reader locked out",
       "failureMessages": [
-        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/rfid-tag-break-challenge-mutations-jJggWM/src/challenge/sasi-game.test.ts:71:20\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/rfid-tag-break-challenge-mutations-Zi5JbE/src/challenge/sasi-game.test.ts:71:20\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-_CJRSGcf.js index-BWdslnDO.js runtime-B9r6tPxH.js student-challenge-BfROYVKH.js",
-        "sha256": "c7a6a5cd995811d8dd74bcbe34eb2c837f05f9f6887571bd311f5d5aeaee23ff"
+        "file": "challenge-kit-_CJRSGcf.js index-BncdNZTS.js runtime-B9r6tPxH.js student-challenge-DJAO8QuW.js",
+        "sha256": "58c8c69f9ffba431deba0f49eeb0ce67d1309ca185c6f6bc48470ab2e96d5f2e"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -105,14 +105,14 @@
       "name": "97 sends allowed",
       "owner": "The RFID Tag Break Challenge FAIL-CLOSED: bad sends, too many sends, arguments to listen, a malformed answer, sticky failure, a closed game",
       "failureMessages": [
-        "Error: promise resolved \"{ accepted: false, d: null, …(1) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1696:22)\n    at /tmp/rfid-tag-break-challenge-mutations-jJggWM/src/challenge/sasi-game.test.ts:94:48\n    at process.p"
+        "Error: promise resolved \"{ accepted: false, d: null, …(1) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1696:22)\n    at /tmp/rfid-tag-break-challenge-mutations-Zi5JbE/src/challenge/sasi-game.test.ts:94:48\n    at process.p"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-_CJRSGcf.js index-Dz5B8U8p.js runtime-B9r6tPxH.js student-challenge-C5CvQEEb.js",
-        "sha256": "43232271fa0790dd1ad11d68727483e11cf95f82f774c60df28e5b53426376ef"
+        "file": "challenge-kit-_CJRSGcf.js index-BUcf-ua6.js runtime-B9r6tPxH.js student-challenge-CVWCcnIi.js",
+        "sha256": "58eef5ff19e27fcf9f7adf7c326ca3c7dd766b39bb8926a1fa67a05cb1dbdce6"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -124,14 +124,14 @@
       "name": "a short list accepted",
       "owner": "The RFID Tag Break Challenge FAIL-CLOSED: bad sends, too many sends, arguments to listen, a malformed answer, sticky failure, a closed game",
       "failureMessages": [
-        "Error: expected [Function] to throw error including 'send takes one list of three 24-digit…' but got 'Cannot convert 0xundefined to a BigInt'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1696:22)\n    at /tmp/rfid-tag-break-challenge-mutations-j"
+        "Error: expected [Function] to throw error including 'send takes one list of three 24-digit…' but got 'Cannot convert 0xundefined to a BigInt'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1696:22)\n    at /tmp/rfid-tag-break-challenge-mutations-Z"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-_CJRSGcf.js index-C-Y0vDPA.js runtime-B9r6tPxH.js student-challenge-C6NcdSLq.js",
-        "sha256": "7b35969a436acf30bbe52834facadfba294847949a795683a8e9d257816a0ae6"
+        "file": "challenge-kit-_CJRSGcf.js index-sfM-79sq.js runtime-B9r6tPxH.js student-challenge-YKTwXLt7.js",
+        "sha256": "240717706015584eaf16dbc8060ff5d21748b9bb45ceb18d034caaff5642bd25"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -143,14 +143,14 @@
       "name": "uppercase hex accepted",
       "owner": "The RFID Tag Break Challenge FAIL-CLOSED: bad sends, too many sends, arguments to listen, a malformed answer, sticky failure, a closed game",
       "failureMessages": [
-        "Error: promise resolved \"{ accepted: false, d: null, …(1) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1696:22)\n    at /tmp/rfid-tag-break-challenge-mutations-jJggWM/src/challenge/sasi-game.test.ts:88:49\n    at process.p"
+        "Error: promise resolved \"{ accepted: false, d: null, …(1) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1696:22)\n    at /tmp/rfid-tag-break-challenge-mutations-Zi5JbE/src/challenge/sasi-game.test.ts:88:49\n    at process.p"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-_CJRSGcf.js index-B0aIF2Pr.js runtime-B9r6tPxH.js student-challenge-DmKaIHFg.js",
-        "sha256": "4f61cead0558fb9bcc119de7d55088df547a87cb60132be51fd981cb447be153"
+        "file": "challenge-kit-_CJRSGcf.js index-HyBtAein.js runtime-B9r6tPxH.js student-challenge-DR2M4c4L.js",
+        "sha256": "5788f82950f10f4070849f605684b2f650a0772b38f647fb33097318d9ee9932"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -162,14 +162,14 @@
       "name": "arguments to listen accepted",
       "owner": "The RFID Tag Break Challenge FAIL-CLOSED: bad sends, too many sends, arguments to listen, a malformed answer, sticky failure, a closed game",
       "failureMessages": [
-        "Error: promise resolved \"{ …(5) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1696:22)\n    at /tmp/rfid-tag-break-challenge-mutations-jJggWM/src/challenge/sasi-game.test.ts:96:49\n    at process.processTicksAndRejections ("
+        "Error: promise resolved \"{ …(5) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1696:22)\n    at /tmp/rfid-tag-break-challenge-mutations-Zi5JbE/src/challenge/sasi-game.test.ts:96:49\n    at process.processTicksAndRejections ("
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-_CJRSGcf.js index-BF-ODw_5.js runtime-B9r6tPxH.js student-challenge-C2TWGDCo.js",
-        "sha256": "d3bb58709dd47e7fc9079b5c1c5e792351b34128e6c95cc03a681de8095ad36a"
+        "file": "challenge-kit-_CJRSGcf.js index-RtCzZUDq.js runtime-B9r6tPxH.js student-challenge-DCpWLN8U.js",
+        "sha256": "1671aec0a60e0f63e779ac8fd13c8f0134d843c8ad1eba2022841a89b7af3d67"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -181,7 +181,7 @@
       "name": "the transcript leaks in no-transcript",
       "owner": "The RFID Tag Break Challenge the worked program wins exactly as predicted: one-entry 1, two-entry 1, no-transcript 0",
       "failureMessages": [
-        "AssertionError: no-transcript 1: expected true to be false // Object.is equality\n    at /tmp/rfid-tag-break-challenge-mutations-jJggWM/src/challenge/sasi-game.test.ts:24:146\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: no-transcript 1: expected true to be false // Object.is equality\n    at /tmp/rfid-tag-break-challenge-mutations-Zi5JbE/src/challenge/sasi-game.test.ts:24:146\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "shared browser/Python fixtures cases.json: real games, what listen returned, the answers and outcomes, and the KAT session",
@@ -190,8 +190,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-_CJRSGcf.js index-Ft9OtZlX.js runtime-B9r6tPxH.js student-challenge-Ct-g7oek.js",
-        "sha256": "7ccb38632854facb4aa2a418b4937ee376b5d00410dd76ed4b07c39fbd9ea7b1"
+        "file": "challenge-kit-_CJRSGcf.js index-DFrJLn82.js runtime-B9r6tPxH.js student-challenge-DR8bT0HN.js",
+        "sha256": "ab705481f0f8b655fbf40b3ccf0c0ee5a229b4ef59e35810ace5c35f1d0e2e69"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -203,14 +203,14 @@
       "name": "forgotten sticky failure",
       "owner": "The RFID Tag Break Challenge FAIL-CLOSED: bad sends, too many sends, arguments to listen, a malformed answer, sticky failure, a closed game",
       "failureMessages": [
-        "Error: promise resolved \"{ …(5) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1696:22)\n    at /tmp/rfid-tag-break-challenge-mutations-jJggWM/src/challenge/sasi-game.test.ts:89:57\n    at process.processTicksAndRejections ("
+        "Error: promise resolved \"{ …(5) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1696:22)\n    at /tmp/rfid-tag-break-challenge-mutations-Zi5JbE/src/challenge/sasi-game.test.ts:89:57\n    at process.processTicksAndRejections ("
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-_CJRSGcf.js index-DxZra9tT.js runtime-B9r6tPxH.js student-challenge-Bs6cNyeK.js",
-        "sha256": "241edf1393d5120f266c78c389c0d879a66ec84f9778c16b94a6efb1231360c6"
+        "file": "challenge-kit-_CJRSGcf.js index-CcZrQ2i1.js runtime-B9r6tPxH.js student-challenge-Cx1Q2BLN.js",
+        "sha256": "dadcf9ca3ec2938be34322039065b9a9fe1982937867f79ebba81812851a5c02"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -222,14 +222,14 @@
       "name": "any answer shape accepted",
       "owner": "The RFID Tag Break Challenge FAIL-CLOSED: bad sends, too many sends, arguments to listen, a malformed answer, sticky failure, a closed game",
       "failureMessages": [
-        "Error: promise resolved \"{ won: false, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1696:22)\n    at /tmp/rfid-tag-break-challenge-mutations-jJggWM/src/challenge/sasi-game.test.ts:99:43\n    at process.processTicksAnd"
+        "Error: promise resolved \"{ won: false, …(4) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-rfid-tag-break/node_modules/chai/index.js:1696:22)\n    at /tmp/rfid-tag-break-challenge-mutations-Zi5JbE/src/challenge/sasi-game.test.ts:99:43\n    at process.processTicksAnd"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-_CJRSGcf.js index-OM4imwWb.js runtime-B9r6tPxH.js student-challenge-CbPCtHXt.js",
-        "sha256": "bcdfaefc0798f7b23e546c729269a978e9c7f85146276e96f58f9b4557832f07"
+        "file": "challenge-kit-_CJRSGcf.js index-CUciUkUA.js runtime-B9r6tPxH.js student-challenge-DNfhsW9h.js",
+        "sha256": "5ec6cb67f231b8c5aee867ba86aea8b0e65cab0282f74b9396907ccf795f0247"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -241,14 +241,14 @@
       "name": "secrets not from crypto randomness",
       "owner": "The RFID Tag Break Challenge draws exactly 96 random bytes per game and refuses a bad random source",
       "failureMessages": [
-        "AssertionError: expected 97 to be 96 // Object.is equality\n    at Object.randomBytes (/tmp/rfid-tag-break-challenge-mutations-jJggWM/src/challenge/sasi-game.test.ts:108:82)\n    at createSasiGame (/tmp/rfid-tag-break-challenge-mutations-jJggWM/src/challenge/sasi-game.ts:80:26)\n    at /tmp/rfid-tag-break-challenge-mutations-jJggWM/src/challenge/sasi-game.test.ts:108:11\n    at file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:"
+        "AssertionError: expected 97 to be 96 // Object.is equality\n    at Object.randomBytes (/tmp/rfid-tag-break-challenge-mutations-Zi5JbE/src/challenge/sasi-game.test.ts:108:82)\n    at createSasiGame (/tmp/rfid-tag-break-challenge-mutations-Zi5JbE/src/challenge/sasi-game.ts:80:26)\n    at /tmp/rfid-tag-break-challenge-mutations-Zi5JbE/src/challenge/sasi-game.test.ts:108:11\n    at file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-_CJRSGcf.js index-CwfAQzQX.js runtime-B9r6tPxH.js student-challenge-CLABG9lP.js",
-        "sha256": "4d9bf28c2d11b33efd8f55dd66413e2e0720ec57443553ac54bfe3c697475c99"
+        "file": "challenge-kit-_CJRSGcf.js index-Dyo7N2Bf.js runtime-B9r6tPxH.js student-challenge-CH6YATTt.js",
+        "sha256": "7dfb64c2b3115142ae895bb3a6215fd4f0e18a9195797f23be982bbde7660f0f"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -260,7 +260,7 @@
       "name": "the overheard session is not the one the tag ran",
       "owner": "The RFID Tag Break Challenge the KAT world: listen returns the brief’s A, B, C; the accepted send is the 59th, k = 58; the reader is then rejected",
       "failureMessages": [
-        "AssertionError: expected { …(5) } to deeply equal { …(5) }\n    at /tmp/rfid-tag-break-challenge-mutations-jJggWM/src/challenge/sasi-game.test.ts:38:19\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected { …(5) } to deeply equal { …(5) }\n    at /tmp/rfid-tag-break-challenge-mutations-Zi5JbE/src/challenge/sasi-game.test.ts:38:19\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-rfid-tag-break/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "shared browser/Python fixtures cases.json: real games, what listen returned, the answers and outcomes, and the KAT session",
@@ -270,8 +270,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-_CJRSGcf.js index-WyDVmgBh.js runtime-B9r6tPxH.js student-challenge-C09BAdRe.js",
-        "sha256": "c6244fb4aea9b057f2c42c10f317250368aacf73d54e86640899b99161bd405e"
+        "file": "challenge-kit-_CJRSGcf.js index-BmXzYCiU.js runtime-B9r6tPxH.js student-challenge-72VqI_WQ.js",
+        "sha256": "e08afd553294dcbc51b3c0ddc498d848f5535f2db9d32026de5641dd90fa0588"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -282,8 +282,8 @@
   ],
   "restoredPassed": 8,
   "restoredBundle": {
-    "file": "challenge-kit-_CJRSGcf.js index-zSo-pAYi.js runtime-B9r6tPxH.js student-challenge-C40I3lCl.js",
-    "sha256": "1aaf26b9a58cb1e735537d764032f0575e7573083adb8a76a5f6f5dc4b5834af"
+    "file": "challenge-kit-_CJRSGcf.js index-CW9OUM1X.js runtime-B9r6tPxH.js student-challenge-BinfvRCU.js",
+    "sha256": "f980b35aaaf6d587e4c9b7aa36608bafeb11dc6705cf1f9a3088a8a9baaf3ad4"
   },
   "restored": true,
   "allKilled": true

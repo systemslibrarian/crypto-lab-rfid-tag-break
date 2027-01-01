@@ -74,6 +74,7 @@ export function renderTracePanel(root: HTMLElement): void {
     out.replaceChildren(
       h('p', {}, 'Games played: ', h('strong', { 'data-field': 'games' }, String(n)), `, each with ${m} overheard session${m === 1 ? '' : 's'}. Right guesses: `, h('strong', { 'data-field': 'wins' }, String(wins)), ` (${pct(wins / n)}; 95% Wilson interval ${pct(ci.lo)} to ${pct(ci.hi)}).`),
       h('p', {}, `A coin toss wins 50%. If each overheard session were an independent 3-in-4 guess, the majority of ${m} would be right ${pct(model)} of the time.`),
+      h('p', { class: 'callout callout-info', id: 'tr-scope' }, h('strong', {}, 'What the interval is. '), `It is an estimate of this experiment’s success rate over these ${n} games, and it assumes the games are independent trials under this simulator’s sampling: fresh random tags, keys and nonces each game, from crypto.getRandomValues. It is not a proof about all sessions or all tags, and the 3-in-4 line above is a model, not a measurement.`),
       ci.lo > 0.5
         ? toneChip('alarm', 'TRACED — observed in this experiment: the eavesdropper tells the two tags apart far better than a coin toss, from messages alone.', 'traced')
         : toneChip('ok', 'No advantage over a coin toss was found within this budget.', 'not-traced'),

@@ -6,8 +6,8 @@ const PROPERTIES: [string, string, string][] = [
   ['What the tag computes', 'XOR, OR, addition mod 2^96 and rotation on 96-bit words', 'A keyed hash (HMAC) and a random number'],
   ['Messages per read', 'Four: hello, IDS, A‖B‖C, D (six if the reader asks again)', 'Two: Tr and Rr in; Hid, Rt and Hauth out'],
   ['Does the tag check the reader?', 'Yes, through C', 'No. Tsudik calls reader authentication a waste of the tag’s resources'],
-  ['Secret state that changes', 'IDS, K1 and K2, in tag and database together', 'Only the tag’s last timestamp Tt; the key never changes'],
-  ['How a lost or forged message hurts', 'Tag and database can fall out of step for good (exhibits 03–05)', 'Nothing shared goes out of step; a future timestamp can silence the tag until its owner falls back'],
+  ['State that changes', 'IDS, K1 and K2, in tag and database together', 'Only the tag’s last accepted timestamp Tt; the key never changes, and the server keeps no per-tag value that changes'],
+  ['How a lost or forged message hurts', 'Tag and database can fall out of step for good (exhibits 03–05)', 'No evolving key can fall out of step, but a forged future timestamp puts the tag’s Tt ahead of the server’s clock: the fast lookup fails until honest time catches up, or for good at Tmax, and only the O(n) fall-back on Hauth still finds the tag'],
   ['Availability attack the designer names', 'None: Chien argues SASI resists desynchronization', 'Yes: a rogue reader sending a far-future timestamp (§2.3); YA-TRAP* adds limited defences'],
   ['Tracking', 'Broken passively (exhibit 06)', 'A tag answers each timestamp once; repeated or stale timestamps get random replies'],
 ];
@@ -43,7 +43,7 @@ export function renderDuncesPanel(root: HTMLElement): void {
         ),
       ),
       expected
-        ? verdict('pass', `NO SHARED STATE TO BREAK — the rogue reader pushed the tag’s clock to Tmax = ${tmax}, so the server’s timestamp table no longer finds it, exactly the denial of service Tsudik names; Hauth still identifies it, at the cost of one HMAC per tag.`)
+        ? verdict('alarm', `TIMESTAMP STATE PUSHED OUT OF STEP — no key or pseudonym evolved, yet the rogue reader pushed the tag’s Tt to Tmax = ${tmax}, so the server’s timestamp table no longer finds it: the denial of service Tsudik names. Hauth still identifies it, at the cost of one HMAC per tag, and Tsudik notes that this slower path can be told apart by timing.`)
         : verdict('fail', 'UNEXPECTED — the reads disagree with Fig. 2.'),
       rawData('du-raw', 'The four reads, the eight keys and each Rr as data', { tmax, target: 3, keys, rrs, runs }),
     );
@@ -54,7 +54,7 @@ export function renderDuncesPanel(root: HTMLElement): void {
     panelIntro(
       'A contrast: the Dunces',
       'Tsudik’s “Family of Dunces” (PET 2007) goes the other way. Its tags are assumed able to run a keyed hash — the one thing ultralightweight tags gave up — and in return the protocols are deliberately trivial. YA-TRAP is the middle one: the reader sends a timestamp; a tag that has never seen a later one stores it and answers with a keyed hash of it.',
-      'No secret is ever updated, so there is nothing for an attacker to knock out of step. What remains is the denial of service its designer names himself: a rogue reader can send a timestamp far in the future, and the tag refuses every honest one after it.',
+      'No secret is ever updated, so there are no evolving keys or pseudonyms, as in SASI, for an attacker to knock out of step. But the tag does keep state: the last timestamp it accepted. A rogue reader can send a timestamp far in the future, and the tag then refuses every honest one up to it — for good, if it was Tmax. Tsudik names this denial of service himself and calls such a tag de-synchronized.',
     ),
     h('div', { class: 'action-row' }, run),
     note('caveat', 'Teaching choices, not Tsudik’s: HMAC is HMAC-SHA-256 truncated to 12 bytes so replies match SASI’s 96-bit words; timestamps are 8-byte big-endian integers; eight tags share the server; the tag’s random numbers come from crypto.getRandomValues.'),

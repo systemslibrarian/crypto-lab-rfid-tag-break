@@ -1,4 +1,5 @@
 import { createHash, createHmac } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { boot } from './gate';
 
@@ -189,6 +190,58 @@ test.describe('displayed claims', () => {
     });
     expect(d.runs[2].storedAfter).toBe(d.tmax);
     expect(d.runs.map((r) => r.verdict)).toEqual(['TAG-VALID', 'TAG-ID-ERROR', 'TAG-ID-ERROR', 'TAG-ID-ERROR']);
+  });
+
+  test('review R1: YA-TRAP keeps timestamp state — no evolving key, but Tt is pushed out of step; the old “no shared state” wording is gone', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /A contrast: the Dunces/);
+    type R = { tr: number; storedBefore: number; storedAfter: number; reply: { branch: string }; verdict: string };
+    const d = await raw<{ tmax: number; runs: R[] }>(page, 'du-raw');
+    // The tag's timestamp is state: it changes across reads, and read 3 pushes it to Tmax.
+    expect(new Set(d.runs.map((r) => r.storedAfter)).size).toBeGreaterThan(1);
+    expect(d.runs[2].storedAfter).toBe(d.tmax);
+    // After that, an honest timestamp below the stored one is refused and the fast lookup fails.
+    expect(d.runs[3].tr).toBeLessThan(d.runs[3].storedBefore);
+    expect(d.runs[3].reply.branch).toBe('random');
+    expect(d.runs[3].verdict).toBe('TAG-ID-ERROR');
+    const v = page.locator('#du-out .verdict[data-verdict="contrast"]');
+    await expect(v).toContainText('TIMESTAMP STATE PUSHED OUT OF STEP');
+    await expect(v).toContainText(`pushed the tag’s Tt to Tmax = ${d.tmax}`);
+    await expect(page.locator('#panel-dunces .panel-intro')).toContainText('But the tag does keep state: the last timestamp it accepted.');
+    const row = (name: string) => page.locator('#du-props tr', { has: page.locator('th', { hasText: name }) }).locator('td').nth(1);
+    await expect(row('State that changes')).toContainText('last accepted timestamp Tt');
+    await expect(row('How a lost or forged message hurts')).toContainText('puts the tag’s Tt ahead of the server’s clock');
+    const body = (await page.locator('body').textContent()) ?? '';
+    expect(body).not.toMatch(/no shared state|nothing shared goes out of step|nothing for an attacker to knock out of step/i);
+    for (const f of ['README.md', 'claims.md']) expect(readFileSync(f, 'utf8')).not.toMatch(/no shared state/i);
+    expect(readFileSync('README.md', 'utf8')).toContain('It still keeps state: the tag stores the last timestamp it accepted');
+  });
+
+  test('review R2 and R3: a simulated research protocol, not library tags; gate counts as historical estimates; the interval’s assumptions stated', async ({ page }) => {
+    await boot(page, 'dark');
+    await expect(page.locator('#panel-ops .panel-intro')).toContainText('Those are the cited papers’ estimates for tags of their time, not a hardware limit.');
+    const scope = page.locator('#op-scope');
+    await expect(scope).toBeVisible();
+    await expect(scope).toContainText('this lab knows of no deployment of it');
+    await expect(scope).toContainText('Nothing here reads, tests or describes a real library tag');
+    await expect(scope).toContainText('every state change on this page is computed, not measured from a radio');
+    await expect(page.locator('#op-link-db')).toHaveAttribute('href', 'https://systemslibrarian.github.io/crypto-lab-distance-bounding/');
+    await expect(page.locator('#op-link-lb')).toHaveAttribute('href', 'https://systemslibrarian.github.io/crypto-lab-lightweight-bench/');
+    await expect(page.locator('.cl-hero-why-text')).toContainText('When the research protocols proposed for them failed');
+    // Tag and database states are labelled in words, and the match column says so in words too.
+    await openTab(page, /SASI, run honestly/);
+    const heads = await page.locator('.state-table').first().locator('thead th').allTextContents();
+    expect(heads).toEqual(expect.arrayContaining(['Tag: old', 'Tag: next']));
+    for (const cell of await page.locator('.state-table [data-match]').all()) expect(((await cell.textContent()) ?? '').trim()).toMatch(/^(✓ same|✕ different)$/);
+    // R3: the interval's scope, with the number of games the experiment actually ran.
+    await openTab(page, /Tracing a tag/);
+    await page.locator('#tr-games').selectOption('200');
+    await page.locator('#tr-run').click();
+    const note = page.locator('#tr-scope');
+    await expect(note).toBeVisible({ timeout: 60_000 });
+    await expect(note).toContainText('over these 200 games');
+    await expect(note).toContainText('independent trials under this simulator’s sampling');
+    await expect(note).toContainText('It is not a proof about all sessions or all tags');
   });
 
   test('the negative claim: after attack 2 every check passes and the tag is locked out', async ({ page }) => {

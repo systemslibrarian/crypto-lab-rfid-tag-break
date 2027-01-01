@@ -15,3 +15,5 @@ Checked 2027-01-01 against the sources in `src/reading.json`, read from the owne
 | 9 | Phan's advantage 1/4 | Phan §4 | Match; the exact identity has an AND term, derived here | Shown as a statistical demonstration with a Wilson interval |
 | 10 | YA-TRAP steps, DoS, fall-back | Tsudik Fig. 2, §2.3, §2.4 | Match | No change |
 | 11 | Tsudik venue "PET 2006" (brief table) | Paper header | PET 2007, LNCS 4776 | Cited as PET 2007 |
+| 12 | "A hash-based protocol with no shared state to knock out of step" (README, exhibit 07) | Tsudik §2.1 (the tag "keeps state of the last time-stamp it saw"), §2.3 (a future timestamp incapacitates the tag "either fully … or temporarily"), §2.4 (a "de-synchronized" tag and its O(n) fall-back) | Wrong as worded: YA-TRAP has no evolving shared key, but it has timestamp state that a rogue reader can push out of step (found by the 2027-01-01 review, R1) | Reworded on the page, the property table, the verdict and the README |
+

@@ -181,6 +181,27 @@ export const MUTATIONS = [
     replace: '--text-dim: #4a525c;',
     owner: A11Y,
   },
+  {
+    id: 'M22', what: 'review R1: the YA-TRAP verdict goes back to “no shared state”',
+    file: 'src/ui/duncesPanel.ts',
+    anchor: "verdict('alarm', `TIMESTAMP STATE PUSHED OUT OF STEP — no key or pseudonym evolved, yet",
+    replace: "verdict('alarm', `NO SHARED STATE TO BREAK — no key or pseudonym evolved, yet",
+    owner: CLAIM('review R1: YA-TRAP keeps timestamp state'),
+  },
+  {
+    id: 'M23', what: 'review R2: the simulated-protocol scope note dropped from exhibit 01',
+    file: 'src/ui/opsPanel.ts',
+    anchor: "    h('p', { class: 'callout callout-caveat', id: 'op-scope' },",
+    replace: "    h('p', { class: 'callout callout-caveat', id: 'op-scope-gone', hidden: '' },",
+    owner: CLAIM('review R2 and R3: a simulated research protocol, not library tags'),
+  },
+  {
+    id: 'M24', what: 'review R3: the interval note counts the games requested, not the games run',
+    file: 'src/ui/tracePanel.ts',
+    anchor: "over these ${n} games, and it assumes",
+    replace: "over these ${n + 1} games, and it assumes",
+    owner: CLAIM('review R2 and R3: a simulated research protocol, not library tags'),
+  },
 ];
 
 // Vitest colours its summary even through a pipe, and the colour codes sit between
